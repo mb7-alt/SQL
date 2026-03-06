@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    # Esta linha abaixo resolve a incompatibilidade de senha do MySQL 8
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: 'meu_app'
+      MYSQL_ROOT_PASSWORD: 'senha_mestra'
+    ports:
+      - '3307:3306'
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
